@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hero plein écran — 100svh pour iOS/Android (safe area) */
+.hero-full {
+  min-height: 100svh;
+}
+@supports not (min-height: 100svh) {
+  .hero-full {
+    min-height: 100vh;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-texte-fonce bg-blanc;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-energie {
+    @apply bg-energie text-blanc font-sans text-sm font-semibold tracking-wider uppercase px-8 py-3.5 transition-all duration-300 hover:bg-energie-dark hover:-translate-y-0.5 hover:shadow-lg inline-block;
+  }
+  .btn-outline-energie {
+    @apply border-2 border-energie text-energie font-sans text-sm font-semibold tracking-wider uppercase px-8 py-3 transition-all duration-300 hover:bg-energie hover:text-blanc inline-block;
+  }
+  .btn-outline-light {
+    @apply border border-blanc/60 text-blanc font-sans text-sm tracking-wider uppercase px-8 py-3.5 transition-all duration-300 hover:bg-blanc hover:text-charbon inline-block;
+  }
+  .btn-acier {
+    @apply bg-acier text-blanc font-sans text-sm font-semibold tracking-wider uppercase px-8 py-3.5 transition-all duration-300 hover:bg-acier-clair inline-block;
+  }
+  .display-title {
+    @apply font-display uppercase tracking-wide leading-none;
+  }
+  .label-tag {
+    @apply font-sans text-xs tracking-[0.3em] uppercase text-energie block;
+  }
+  .stat-number {
+    @apply font-display text-6xl font-bold text-energie leading-none;
+  }
+  .cours-card {
+    @apply bg-anthracite border border-blanc/5 p-6 transition-all duration-300 hover:border-energie/40 hover:bg-anthracite/80 cursor-pointer;
+  }
+}
+
+/* FullCalendar overrides — hors @layer pour garantir la spécificité */
+.fc {
+  --fc-border-color: rgba(255, 255, 255, 0.08);
+  --fc-button-bg-color: #E8500A;
+  --fc-button-border-color: #E8500A;
+  --fc-button-hover-bg-color: #C43E08;
+  --fc-button-hover-border-color: #C43E08;
+  --fc-button-active-bg-color: #C43E08;
+  --fc-button-active-border-color: #C43E08;
+  --fc-today-bg-color: rgba(232, 80, 10, 0.08);
+  --fc-page-bg-color: #1E1E1E;
+  --fc-neutral-bg-color: #1E1E1E;
+  --fc-event-bg-color: #E8500A;
+  --fc-event-border-color: #E8500A;
+  color: #FAFAFA;
+}
+
+.fc .fc-button {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  border-radius: 0 !important;
+  padding: 0.4em 0.75em !important;
+}
+
+.fc .fc-toolbar-title {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: #FAFAFA !important;
+}
+
+.fc .fc-col-header-cell-cushion {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(250, 250, 250, 0.5);
+  text-decoration: none !important;
+}
+
+.fc .fc-timegrid-slot-label-cushion {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  color: rgba(250, 250, 250, 0.4);
+}
+
+.fc-event {
+  background: #E8500A !important;
+  border-color: #E8500A !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  border-radius: 2px !important;
+}
+
+.fc-event .fc-event-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+.fc .fc-day-today {
+  background: rgba(232, 80, 10, 0.06) !important;
+}
+
+.fc .fc-scrollgrid {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.fc .fc-scrollgrid td,
+.fc .fc-scrollgrid th {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.fc .fc-list-event:hover td {
+  background: rgba(232, 80, 10, 0.1) !important;
+}
+
+.fc .fc-list-day-cushion {
+  background: #141414 !important;
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
